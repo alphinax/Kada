@@ -44,7 +44,7 @@ async function readBillWithAI(file) {
     document.querySelector("#billSupplier").value = bill.supplier_name || "";
     document.querySelector("#billInvoice").value = bill.invoice_number || "";
     if (/^\d{4}-\d{2}-\d{2}$/.test(bill.bill_date || "")) {
-      document.querySelector("#billDate").value = bill.bill_date;
+      document.querySelector("#billDate").value = bill.bill_date.slice(8, 10) + "/" + bill.bill_date.slice(5, 7) + "/" + bill.bill_date.slice(0, 4);
     }
     document.querySelector("#ocrText").value = JSON.stringify(bill, null, 2);
     const rows = bill.items.map(line => {
